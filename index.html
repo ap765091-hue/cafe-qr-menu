@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chhend Brew &amp; Bite — Menu</title>
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --card: #ffffff;
+      --ink: #1f1b18;
+      --muted: #6b625b;
+      --accent: #2d5a3c;
+      --accent-soft: #e7f0ea;
+      --border: #e6dfd7;
+      --veg: #1b7f4b;
+      --nonveg: #b43b2a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 108px;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    h1 { margin: 0; font-size: 1.25rem; }
+    .meta { margin-top: 4px; font-size: 0.85rem; color: var(--muted); }
+    main { max-width: 520px; margin: 0 auto; padding: 14px 16px; }
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 18px 0 8px;
+      font-weight: 700;
+    }
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .item-name { font-weight: 600; font-size: 0.98rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 6px;
+      border: 1px solid currentColor;
+      vertical-align: middle;
+    }
+    .veg { color: var(--veg); }
+    .nonveg { color: var(--nonveg); }
+    .item-note { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .item-price { font-weight: 700; font-size: 0.95rem; margin-top: 4px; }
+    .qty-box { display: flex; align-items: center; gap: 8px; }
+    .qty-box button {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-box span { min-width: 18px; text-align: center; font-weight: 700; }
+    .extra {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    select, input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      background: #fff;
+    }
+    .checkout {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .checkout-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .total-label { font-size: 0.78rem; color: var(--muted); }
+    .total-val { font-size: 1.1rem; font-weight: 800; }
+    .wa-btn {
+      background: #25d366;
+      color: #0b2414;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .wa-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Chhend Brew &amp; Bite</h1>
+    <div class="meta">8:00 AM – 10:30 PM &bull; Counter UPI / Cash</div>
+  </header>
+
+  <main id="menu"></main>
+
+  <div class="checkout">
+    <div class="checkout-inner">
+      <div>
+        <div class="total-label" id="countLabel">0 items</div>
+        <div class="total-val" id="totalVal">&#8377;0</div>
+      </div>
+      <button class="wa-btn" id="waBtn" disabled onclick="sendWhatsApp()">Order on WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    // Owner WhatsApp number (country code + number, no + or spaces)
+    const CAFE_WHATSAPP = "917326030462";
+
+    const MENU = [
+      { id: "chai", section: "Chai/Coffee", name: "Kulhad Chai", type: "Veg", price: 20, note: "Adrak / Elaichi" },
+      { id: "cold-coffee", section: "Chai/Coffee", name: "Cold Coffee", type: "Veg", price: 80, note: "With ice cream" },
+      { id: "black-coffee", section: "Chai/Coffee", name: "Black Coffee", type: "Veg", price: 45, note: "No sugar option" },
+      { id: "bun-maska", section: "Snacks", name: "Bun Maska", type: "Veg", price: 40, note: "Toasted" },
+      { id: "sandwich", section: "Snacks", name: "Veg Grilled Sandwich", type: "Veg", price: 90, note: "Cheese optional" },
+      { id: "puff", section: "Snacks", name: "Chicken Puff", type: "Non-Veg", price: 65, note: "Evening batch" },
+      { id: "combo-chai", section: "Combos", name: "Chai + Bun Maska", type: "Veg", price: 55, note: "Save Rs 5" },
+      { id: "combo-coffee", section: "Combos", name: "Cold Coffee + Sandwich", type: "Veg", price: 155, note: "Save Rs 15" }
+    ];
+
+    const qty = {};
+
+    function renderMenu() {
+      const container = document.getElementById("menu");
+      const sections = [...new Set(MENU.map(m => m.section))];
+      let html = "";
+
+      for (const sec of sections) {
+        html += `<div class="section-title">${sec}</div>`;
+        for (const item of MENU.filter(m => m.section === sec)) {
+          const badgeClass = item.type === "Veg" ? "veg" : "nonveg";
+          html += `
+            <div class="item">
+              <div>
+                <div class="item-name">${item.name}<span class="badge ${badgeClass}">${item.type}</span></div>
+                <div class="item-note">${item.note}</div>
+                <div class="item-price">&#8377;${item.price}</div>
+              </div>
+              <div class="qty-box">
+                <button type="button" onclick="changeQty('${item.id}', -1)">-</button>
+                <span id="q-${item.id}">0</span>
+                <button type="button" onclick="changeQty('${item.id}', 1)">+</button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      html += `
+        <div class="extra">
+          <select id="mode">
+            <option value="Table 1">Table 1</option>
+            <option value="Table 2">Table 2</option>
+            <option value="Table 3">Table 3</option>
+            <option value="Parcel / Takeaway">Parcel / Takeaway</option>
+          </select>
+          <input id="note" type="text" placeholder="Note (e.g., less sugar, extra spicy)" />
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function changeQty(id, delta) {
+      const next = Math.max(0, (qty[id] || 0) + delta);
+      qty[id] = next;
+      document.getElementById(`q-${id}`).textContent = next;
+      updateSummary();
+    }
+
+    function updateSummary() {
+      let total = 0;
+      let count = 0;
+      for (const item of MENU) {
+        const q = qty[item.id] || 0;
+        total += q * item.price;
+        count += q;
+      }
+      document.getElementById("countLabel").textContent = `${count} item${count === 1 ? "" : "s"}`;
+      document.getElementById("totalVal").textContent = `₹${total}`;
+      document.getElementById("waBtn").disabled = count === 0;
+    }
+
+    function sendWhatsApp() {
+      const mode = document.getElementById("mode").value;
+      const note = document.getElementById("note").value.trim() || "None";
+      const lines = [];
+      let total = 0;
+      let idx = 1;
+
+      for (const item of MENU) {
+        const q = qty[item.id] || 0;
+        if (q > 0) {
+          const sub = q * item.price;
+          total += sub;
+          lines.push(`${idx++}. ${item.name} x ${q} - Rs ${sub}`);
+        }
+      }
+
+      const text = [
+        "Naya Order - Chhend Brew & Bite",
+        `Table / Mode: ${mode}`,
+        ...lines,
+        `Total: Rs ${total}`,
+        `Note: ${note}`
+      ].join("\n");
+
+      const url = `https://wa.me/${917326030462}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    renderMenu();
+  </script>
+</body>
+</html>
