@@ -129,13 +129,13 @@
     .total-label { font-size: 0.78rem; color: var(--muted); }
     .total-val { font-size: 1.1rem; font-weight: 800; }
     .wa-btn {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border: none;
+     background: linear-gradient(135deg, #25d366, #16a34a);
+  color: #07130c;
+      border: 1px solid rgba(37, 211, 102, 0.7);
       border-radius: 10px;
       padding: 12px 16px;
       font-weight: 700;
-      box-shadow: 0 0 20px rgba(250, 204, 21, 0.35);
+      box-shadow: 0 6px 22px rgba(37, 211, 102, 0.35);
       font-size: 0.95rem;
       cursor: pointer;
       white-space: nowrap;
@@ -189,6 +189,7 @@
           const badgeClass = item.type === "Veg" ? "veg" : "nonveg";
           html += `
             <div class="item">
+            <img class="item-thumb" src="./images/${item.id}.jpg" alt="${item.name}" loading="lazy">
               <div>
                 <div class="item-name">${item.name}<span class="badge ${badgeClass}">${item.type}</span></div>
                 <div class="item-note">${item.note}</div>
