@@ -46,11 +46,15 @@
       font-weight: 700;
     }
     .item {
-  background: linear-gradient(145deg, rgba(14, 21, 34, 0.96), rgba(7, 10, 16, 0.96));
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--electric);
+ display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
   border-radius: 14px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(145deg, rgba(14, 21, 34, 0.96), rgba(7, 10, 16, 0.96));
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  border-left: 4px solid #2563eb;
 }
     .item-name { font-weight: 600; font-size: 0.98rem; }
     .badge {
@@ -66,6 +70,14 @@
     .nonveg { color: var(--nonveg); }
     .item-note { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
     .item-price { font-weight: 700; font-size: 0.95rem; margin-top: 4px; }
+    .item-thumb {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+}
     .qty-box { display: flex; align-items: center; gap: 8px; }
     .qty-box button {
       width: 32px;
