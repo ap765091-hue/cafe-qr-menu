@@ -189,7 +189,7 @@
           const badgeClass = item.type === "Veg" ? "veg" : "nonveg";
           html += `
             <div class="item">
-            <img class="item-thumb" src="./images/${item.id}.jpg" alt="${item.name}" loading="lazy">
+            <img class="item-thumb" src="./images${item.id}.jpg" alt="${item.name}" loading="lazy">
               <div>
                 <div class="item-name">${item.name}<span class="badge ${badgeClass}">${item.type}</span></div>
                 <div class="item-note">${item.note}</div>
